@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+/bin/
+/dist/
+*.syso
+*.exe
+*.log
+/config.yaml
+/.config-*.yaml
+/.idea/
+/.vscode/

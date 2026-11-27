@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPS 定位协议模拟器</title>
+  <link rel="stylesheet" href="vendor/pico.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <form id="server" aria-label="服务配置">
+    <label>服务器 IP<input name="ip" required></label>
+    <label>服务器端口<input name="port" type="number" min="1" max="65535" required></label>
+    <label>设备号<input name="deviceId" inputmode="numeric" pattern="[0-9]{11,12}" required></label>
+    <select name="protocol" aria-label="协议"><option>JT808-2013</option></select>
+    <button id="toggle" type="submit">启动</button>
+  </form>
+  <section id="terminal" role="log" aria-label="报文和调试日志" tabindex="0"></section>
+  <footer>
+    <button id="clear" type="button" class="secondary outline">清空数据</button>
+    <button type="button" class="secondary outline" data-settings="registration">注册设置</button>
+    <button type="button" class="secondary outline" data-settings="position">位置设置</button>
+    <button type="button" class="secondary outline" data-settings="status">状态设置</button>
+    <button type="button" class="secondary outline" data-settings="alarms">告警设置</button>
+    <button type="button" class="secondary outline" data-settings="additional">附加信息</button>
+  </footer>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <article>
+      <form id="settings-form">
+        <h2 id="settings-title"></h2>
+        <div id="fields"></div>
+        <p id="settings-error" role="alert"></p>
+        <div class="actions">
+          <button id="cancel" type="button" class="secondary outline">取消</button>
+          <button id="save" type="submit">保存</button>
+        </div>
+      </form>
+    </article>
+  </dialog>
+  <dialog id="update-dialog" aria-labelledby="update-title">
+    <article>
+      <h2 id="update-title">发现新版本</h2>
+      <p id="update-notes"></p>
+      <p id="update-status" role="status"></p>
+      <div class="actions">
+        <button id="update-later" type="button" class="secondary outline">稍后</button>
+        <button id="update-apply" type="button">更新并重启</button>
+      </div>
+    </article>
+  </dialog>
+</body>
+</html>

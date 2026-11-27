@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://v3.wails.io/schemas/wails.v3.json
+version: 3
+project:
+  name: protocol-simulator
+  product_name: GPS 定位协议模拟器
+  identifier: com.protocolsimulator.jt808
+  version: 0.1.0
+frontend:
+  disabled: true

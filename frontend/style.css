@@ -1,0 +1,100 @@
+:root {
+  --pico-font-size: 14px;
+  --pico-spacing: 0.75rem;
+  --pico-form-element-spacing-vertical: 0.4rem;
+  --pico-form-element-spacing-horizontal: 0.65rem;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+#server, footer, .actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#server { column-gap: 16px; }
+#server label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#server input[name='ip'] { width: 140px; }
+#server input[name='port'] { width: 76px; }
+#server input[name='deviceId'], #server select { width: 128px; }
+#server :is(label, input, select, button), footer button, .actions button { margin: 0; }
+#server button, .actions button { width: auto; }
+#toggle { min-width: 68px; }
+
+#terminal {
+  margin: 0;
+  overflow: auto;
+  padding: 12px;
+  border-radius: var(--pico-border-radius);
+  background: #111822;
+  color: #d9e3ef;
+  font: 13px/1.6 ui-monospace, monospace;
+}
+#terminal > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; }
+#terminal time { color: #a0b2c6; }
+#terminal span { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#settings > article {
+  width: min(560px, calc(100vw - 32px));
+  padding: 24px;
+  border-radius: 12px;
+}
+#settings h2 {
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  font-size: 18px;
+}
+#fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+#fields label { display: grid; gap: 5px; font-weight: 500; }
+#fields label, #fields input { margin: 0; }
+#fields input:not([type='checkbox']) { min-width: 0; font-weight: 400; }
+#fields .checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 400;
+  cursor: pointer;
+}
+#fields .checkbox input, #fields .custom-bit-value { width: 1rem; height: 1rem; }
+.custom-bits {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+.custom-bits-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.custom-bits-heading h3 { margin: 0; font-size: 1rem; }
+.custom-bit-row { display: grid; grid-template-columns: 5.5rem 4rem minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.custom-bit-heading { font-size: .85rem; color: var(--pico-muted-color); }
+.custom-bit-heading > :nth-child(2), .custom-bit-value { justify-self: center; }
+.custom-hex .custom-bit-row { grid-template-columns: 6rem minmax(0, 1.25fr) minmax(0, 1fr) auto; }
+.custom-hex .custom-bit-heading > :nth-child(2) { justify-self: start; }
+#fields .hex-id { display: flex; align-items: center; gap: 5px; }
+.custom-bit-list { display: grid; gap: 6px; margin-top: 5px; }
+#fields .custom-bits :is(input, select, button) { margin: 0; min-width: 0; }
+.actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+.actions button { min-width: 76px; }
+#update-dialog > article { width: min(560px, calc(100vw - 32px)); }
+#update-notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+#update-status:empty { display: none; }
+#settings-error { margin: 12px 0 0; color: #b42318; overflow-wrap: anywhere; }
+#settings-error:empty { display: none; }
+@media (max-width: 420px) {
+  #settings > article { padding: 16px; }
+  #fields { gap: 10px; }
+}
